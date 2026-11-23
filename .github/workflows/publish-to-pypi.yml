@@ -118,7 +118,10 @@ jobs:
         GITHUB_TOKEN: ${{ github.token }}
         GITHUB_REPO: ${{ github.repository }}
         GITHUB_REF_NAME: ${{ github.ref_name }}
-      run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPO" --notes ""
+      run: |
+        gh release create "$GITHUB_REF_NAME" \
+          --repo "$GITHUB_REPO" \
+          --notes "Release notes are available at https://github.com/ices-tools-dev/echoSMs/blob/main/CHANGELOG.md"
     - name: Upload artifact signatures to GitHub Release
       env:
         GITHUB_TOKEN: ${{ github.token }}
