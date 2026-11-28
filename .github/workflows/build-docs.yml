@@ -30,7 +30,7 @@ jobs:
         with:
           path: site
   # Deploy is in its' own job to avoid errors when the deploy can't find the uploaded
-  # artifact when run immediately after (see actions/deploy-pages#451)
+  # artifact when run immediately after upload-pages-artifact(see actions/deploy-pages#451)
   deploy:
     permissions:
       pages: write # to deploy to pages
