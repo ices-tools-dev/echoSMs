@@ -64,17 +64,17 @@ class BenchmarkData:
         self.freq_dataset = pd.read_csv(freq_data_file)
 
         # Change the column names to match the reference model names used in ReferenceModels
-        self.angle_dataset.rename(columns=a_rename, inplace=True)
-        self.freq_dataset.rename(columns=f_rename, inplace=True)
+        self.angle_dataset = self.angle_dataset.rename(columns=a_rename)
+        self.freq_dataset = self.freq_dataset.rename(columns=f_rename)
 
         self.freq_dataset['frequency (kHz)'] *= 1e3  # want Hz not kHz
 
         # Remove units from the column names (we have the echoSMs units convention instead)
-        self.freq_dataset.rename(columns={'frequency (kHz)': 'frequency'}, inplace=True)
-        self.angle_dataset.rename(columns={'angle (deg)': 'angle'}, inplace=True)
+        self.freq_dataset = self.freq_dataset.rename(columns={'frequency (kHz)': 'frequency'})
+        self.angle_dataset = self.angle_dataset.rename(columns={'angle (deg)': 'angle'})
 
-        self.angle_dataset.set_index('angle', inplace=True)
-        self.freq_dataset.set_index('frequency', inplace=True)
+        self.angle_dataset = self.angle_dataset.set_index('angle')
+        self.freq_dataset = self.freq_dataset.set_index('frequency')
 
     def angle_names(self) -> list:
         """Provide the model names for the angle benchmark data.
