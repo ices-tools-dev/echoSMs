@@ -13,17 +13,17 @@ from .utils import boundary_type as bt
 
 
 def _u(x: float, z: float, theta: float) -> float:
-    """KRM coordinate transform from x to u."""  # ruff: ignore[docstring-missing-returns]
+    """KRM coordinate transform from x to u."""  # ruff: ignore[missing-docstring-returns-section]
     return np.array(x*sin(theta) - z*cos(theta))  # Eqn (4)
 
 
 def _v(x: float, z: float, theta: float) -> float:
-    """KRM coordinate transform from x to v."""  # ruff: ignore[docstring-missing-returns]
+    """KRM coordinate transform from x to v."""  # ruff: ignore[missing-docstring-returns-section]
     return np.array(x*cos(theta) + z*sin(theta))  # Eqn (5)
 
 
 def _deltau(x: float, theta: float) -> float:
-    """KRM projection of delta x onto u."""  # ruff: ignore[docstring-missing-returns]
+    """KRM projection of delta x onto u."""  # ruff: ignore[missing-docstring-returns-section]
     return np.diff(x)*sin(theta)  # Eqn (6)
 
 
@@ -223,7 +223,7 @@ class KRMModel(ScatterModelBase):
         :
             The scattering length [m].
 
-        """  # ruff: ignore[docstring-missing-exception]
+        """  # ruff: ignore[undocumented-raised-exception]
         # Note: equation references in this function are to Clay (1992)
         if h == 0.0:
             raise ValueError('Ratio of sound speeds (h) cannot be zero for low ka solution.')

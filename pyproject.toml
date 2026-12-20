@@ -88,23 +88,23 @@ line-length = 100
 extend-exclude = [ "*.ipynb", "src/echosms/viewer", "src/otherCode" ]
 preview = true
 lint.extend-select = [
-  "C4",                       # Catch incorrect use of comprehensions, dict, list, etc
-  "D",                        # pydocstyle strings
-  "DOC",                      # pydoclint checks
-  "FA",                       # Enforce from __future__ import annotations
-  "FURB",                     # Suggest more idiomatic Python patterns
-  "I",                        # Sort imports properly
-  "ICN",                      # Use common import conventions
-  "ISC",                      # Good use of string concatenation
-  "mutable-argument-default", # do not use mutable structures for argument defaults
-  "NPY",                      # Some numpy-specific things
-  "PTH",                      # Use pathlib instead of os.path
-  "RET",                      # Good return practices
-  "SIM",                      # Common simplification rules
-  "TC",                       # Enforce importing certain types in a TYPE_CHECKING block
-  "TD",                       # Be diligent with TODO comments
-  "TID",                      # Some good import practices
-  "W",                        # PyCodeStyle warnings
+  "C4",                        # Catch incorrect use of comprehensions, dict, list, etc
+  "D",                         # pydocstyle strings
+  "DOC",                       # pydoclint checks
+  "FA",                        # Enforce from __future__ import annotations
+  "FURB",                      # Suggest more idiomatic Python patterns
+  "I",                         # Sort imports properly
+  "ICN",                       # Use common import conventions
+  "ISC",                       # Good use of string concatenation
+  "mutable-parameter-default", # do not use mutable structures for argument defaults
+  "NPY",                       # Some numpy-specific things
+  "PTH",                       # Use pathlib instead of os.path
+  "RET",                       # Good return practices
+  "SIM",                       # Common simplification rules
+  "TC",                        # Enforce importing certain types in a TYPE_CHECKING block
+  "TD",                        # Be diligent with TODO comments
+  "TID",                       # Some good import practices
+  "W",                         # PyCodeStyle warnings
 ]
 lint.ignore = [
   "float-equality-comparison",

@@ -110,7 +110,7 @@ def krmorganism_from_datastore(shapes: list[dict]) -> list:
     from echosms import KRMorganism, KRMshape  # here to avoid a circular import
 
     def _to_KRMshape(s: dict) -> KRMshape:
-        """Convert echoSMs datstore shape into a KRMshape."""  # ruff: ignore[docstring-missing-returns]
+        """Convert echoSMs datstore shape into a KRMshape."""  # ruff: ignore[missing-docstring-returns-section]
         # Take mean of sound speed and density in case there is more than one value.
         if 'sound_speed_compressional' in s:
             if isinstance(s['sound_speed_compressional'], (int, float)):
@@ -537,7 +537,7 @@ def mesh_from_geometric(shapes: list[dict]) -> trimesh.Trimesh:
 def _spheroid_mesh(equatorial_radius: float, polar_radius: float,
                    centroid_location: tuple[float] | None = None,
                    pitch: float = 0.0, roll: float = 0.0, yaw: float = 0.0, **kwargs: dict):
-    """Create a triangulated mesh of a spheroid as per the size and orientation."""  # ruff: ignore[docstring-missing-returns]
+    """Create a triangulated mesh of a spheroid as per the size and orientation."""  # ruff: ignore[missing-docstring-returns-section]
     if centroid_location is None:
         centroid_location = (0.0, 0.0, 0.0)
 
@@ -550,7 +550,7 @@ def _cylinder_mesh(radius: float, length: float, centroid_location: tuple[float]
                   pitch: float = 0.0, roll: float = 0.0, yaw: float = 0.0,
                   bend_radius: float | None = None, bend_direction: str = 'down',
                   **kwargs: dict):
-    """Create a triangulated mesh of a cylinder as per the size and orientation."""  # ruff: ignore[docstring-missing-exception, docstring-missing-returns]
+    """Create a triangulated mesh of a cylinder as per the size and orientation."""  # ruff: ignore[undocumented-raised-exception, missing-docstring-returns-section]
     if centroid_location is None:
         centroid_location = (0.0, 0.0, 0.0)
 
@@ -605,7 +605,7 @@ def _cylinder_mesh(radius: float, length: float, centroid_location: tuple[float]
 
 
 def _transform(pitch: float, roll: float, yaw: float, o: tuple[float]):
-    """Calculate a rotation and translation matrix."""  # ruff: ignore[docstring-missing-returns]
+    """Calculate a rotation and translation matrix."""  # ruff: ignore[missing-docstring-returns-section]
     rotation = R.from_euler('ZYX', (yaw, pitch-90, -roll), degrees=True)
     transform = np.eye(4)
     transform[:3, :3] = rotation.as_matrix()
