@@ -23,7 +23,7 @@ repos:
 
   # Format pyproject.toml file
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b # v2.31.4
+    rev: 33b740b07329c1bfffaa2831e225b894eb61dccd # v2.31.6
     hooks:
       - id: pyproject-fmt
         name: check pyproject.toml formatting
@@ -54,7 +54,7 @@ repos:
 
   # Check python coding using ruff
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4 # v0.17.7
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # v0.17.8
     hooks:
       - id: ruff-check
         args: ["--color", "always"]
