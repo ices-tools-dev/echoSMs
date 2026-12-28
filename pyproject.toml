@@ -67,8 +67,10 @@ dev = [
   "pytest-cov>=7.1.0",
   "pytest-xdist>=3.8.0",
   "ruff>=0.15.22",
-  "spyder-kernels>=3.1.4",
   "zensical>=0.0.38",
+]
+spyder = [
+  "spyder-kernels>=3.1.4",
 ]
 
 [tool.hatch]
@@ -78,7 +80,6 @@ build.targets.wheel.packages = [ "src/echosms" ]
 
 [tool.uv]
 exclude-newer = "7 days"
-exclude-newer-package = { zensical = "1 day" }
 audit = { malware-check = true }
 preview-features = [ "audit-command", "malware-check" ]  # silences the preview features warnings
 
