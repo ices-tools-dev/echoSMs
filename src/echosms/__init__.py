@@ -1,5 +1,5 @@
 """Setup the public API for echoSMs."""
-# ruff: noqa: F401
+# ruff: file-ignore[unused-import]
 
 from .bemmodel import BEMModel
 from .benchmarkdata import BenchmarkData

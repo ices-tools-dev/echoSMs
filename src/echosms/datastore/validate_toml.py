@@ -102,7 +102,7 @@ def main():
     # absolute globs and glob.glob() does.
     toml_files = []
     for f_args in args.toml_file:
-        toml_files.extend([ff for f in glob.glob(f_args, recursive=True)  # noqa: PTH207
+        toml_files.extend([ff for f in glob.glob(f_args, recursive=True)  # ruff: ignore[glob]
                            if (ff := Path(f)).is_file() and ff.name != 'metadata.toml'])
 
     # Get the JSON schema
