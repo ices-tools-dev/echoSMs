@@ -1,4 +1,5 @@
 """Miscellaneous utility functions."""
+import json
 import sys
 from collections import namedtuple
 from collections.abc import Iterable
@@ -8,7 +9,6 @@ from math import pi
 from pathlib import Path
 
 import numpy as np
-import orjson
 import pandas as pd
 import requests
 import xarray as xr
@@ -627,8 +627,7 @@ def datastore_schema(schema_file: Path | None = None) -> dict:
         if s.status_code == requests.codes.ok:
             return s.json()
     else:
-        with Path.open(schema_file, 'rb') as f:
-            json_bytes = f.read()
-            return orjson.loads(json_bytes)
+        with Path.open(schema_file, 'r', encoding='utf-8') as f:
+            return json.load(f)
 
     return {}
