@@ -6,7 +6,7 @@
 #     "requests",
 #     "rtoml",
 #     "jsonschema-rs",
-#     "orjson",
+#     "msgspec",
 #     "rich",
 #     "echosms",
 # ]
@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import jsonschema_rs
-import orjson
+import msgspec
 import rtoml
 from rich import print as rprint
 
@@ -133,9 +133,8 @@ def main():
 
         # Write out to json if requested
         if args.json:
-            json_bytes = orjson.dumps(specimen, option=orjson.OPT_INDENT_2)
             with Path.open(Path(toml).with_suffix('.json'), 'wb') as f:
-                f.write(json_bytes)
+                f.write(msgspec.json.encode(specimen))
 
         s = validate_one(schema, specimen, Path(toml.parent.name) / toml.name)
         if not s:

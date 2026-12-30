@@ -37,7 +37,7 @@ dependencies = [
   "mapply>=0.1.27",
   "matplotlib>=3.11.0",
   "numpy>=2.3.0",
-  "orjson>=3.10.8",
+  "msgspec",
   "pandas>=2.3.0",
   "requests>=2.32.4",
   "rich>=13.9.2",

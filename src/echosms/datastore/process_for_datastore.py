@@ -8,9 +8,9 @@
 # /// script
 # requires-python = ">=3.14"
 # dependencies = [
-#     'orjson',
 #     'rtoml',
 #     'jsonschema_rs',
+#     'msgspec',
 #     'rich',
 #     'echosms',
 #     'numpy',
@@ -27,8 +27,8 @@ from shutil import make_archive
 from tempfile import TemporaryDirectory
 
 import jsonschema_rs
+import msgspec
 import numpy as np
-import orjson
 import rtoml
 from rich import print as rprint
 
@@ -173,9 +173,8 @@ def main():
                         large_shape_file = data['uuid'] + '.json'
 
                         # write out the shape information
-                        json_bytes = orjson.dumps(data['shapes'])
                         with Path.open(temp_path/large_shape_file, 'wb') as f:
-                            f.write(json_bytes)
+                            f.write(msgspec.json.encode(data['shapes']))
                         data['large_shape_ref'] = large_shape_file
 
                         # replace the shape info with just the metadata
@@ -206,9 +205,8 @@ def main():
     rprint(f'[green]{len(dataset)} datasets passed the validation')
 
     print('\nWriting a combined metadata file')
-    json_bytes = orjson.dumps(dataset)
     with Path.open(temp_path/metadata_final_filename, 'wb') as f:
-        f.write(json_bytes)
+        f.write(msgspec.json.encode(dataset))
 
     rprint(f'Compressing all data into [green]{upload_zip_file.with_suffix(".zip")}')
     make_archive(str(upload_zip_file), 'zip', str(temp_path))
