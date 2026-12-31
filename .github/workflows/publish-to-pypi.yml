@@ -18,6 +18,11 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.12", "3.13", "3.14"]
 
+    # Github has insufficient macos runners and the macos runners often
+    # timeout after 15 minutes of waiting for a runner (https://github.com/orgs/community/discussions/211885#discussioncomment-20363545).
+    # Don't let this prevent the build process from continuing.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout echoSMs
